@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BC WildWatch™ — Campus Animal Safety</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #1a4a2e;
+      --green-mid: #22553b;
+      --green-light: #2d7a50;
+      --green-accent: #4caf76;
+      --cream: #f5f2eb;
+      --text-dark: #1a2e1f;
+      --text-mid: #4a6355;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--green-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 50%, rgba(44,120,80,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 30%, rgba(76,175,118,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(76,175,118,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76,175,118,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(76,175,118,0.2);
+      border: 1px solid rgba(76,175,118,0.4);
+      color: var(--green-accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      color: var(--white);
+      text-align: center;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      position: relative;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .hero-title span {
+      color: var(--green-accent);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-top: 1.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--green-accent);
+      color: var(--green-dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #5dca8a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(76,175,118,0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--green-mid);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      color: var(--white);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--green-accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    /* ── ABOUT ── */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 600px;
+      font-weight: 300;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid rgba(34,85,59,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-accent));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(26,74,46,0.12);
+      border-color: rgba(34,85,59,0.2);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── ANIMALS ── */
+    .animals-section {
+      background: var(--green-dark);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .animals-section .section-label { color: var(--green-accent); }
+    .animals-section .section-title { color: var(--white); margin: 0 auto 0.8rem; }
+    .animals-section .section-body { color: rgba(255,255,255,0.6); margin: 0 auto 3rem; }
+
+    .animals-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .animal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(76,175,118,0.12);
+      border: 1px solid rgba(76,175,118,0.25);
+      color: rgba(255,255,255,0.85);
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: all 0.2s ease;
+    }
+
+    .animal-chip:hover {
+      background: rgba(76,175,118,0.25);
+      border-color: var(--green-accent);
+      color: var(--white);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--cream);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: var(--green-dark);
+      border-radius: 24px;
+      padding: 4rem 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(76,175,118,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-box .section-label { color: var(--green-accent); }
+    .cta-box .section-title { color: var(--white); margin-bottom: 1rem; }
+    .cta-box .section-body { color: rgba(255,255,255,0.6); margin: 0 auto 2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111d14;
+      padding: 2rem;
+      text-align: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+    }
+
+    footer strong { color: rgba(255,255,255,0.6); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(1.2); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .stats-bar { gap: 1.5rem; }
+      .cta-box { padding: 2.5rem 1.5rem; }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="badge">🐾 Belgium Campus · Animal Safety System</div>
+    <h1 class="hero-title">
+      BC Wild<span>Watch™</span>
+    </h1>
+    <p class="hero-sub">
+      Report dangerous or nuisance animal sightings on campus instantly. 
+      Keep our community safe — one sighting at a time.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://apps.powerapps.com/play/e/default-ea1a909b-6600-4a25-82a5-0c6ed7d0513b/a/df14979e-3890-4bc7-b068-2bfc64d766d7?tenantId=ea1a909b-6600-4a25-82a5-0c6ed7d0513b&hint=ec68153d-ce9c-4133-af42-92c77a170315&sourcetime=1779592178133" target="_blank">
+        🚀 Launch App
+      </a>
+      <a class="btn-secondary" href="#about">Learn More ↓</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">M365</div>
+      <div class="stat-label">Secure Login</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Always Available</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Animal Types</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Live</div>
+      <div class="stat-label">Real-time Alerts</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-label">About the System</div>
+    <h2 class="section-title">Built for Campus Safety</h2>
+    <p class="section-body">
+      BC WildWatch™ is a Microsoft Power Platform solution that allows Belgium Campus students 
+      and staff to report dangerous or nuisance animal sightings in real time. 
+      Reports are instantly logged, security is automatically notified, and incidents are tracked until resolved.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <div class="feature-title">Works on Any Device</div>
+        <div class="feature-desc">Access on your phone, tablet, or desktop. Fully responsive and optimised for mobile reporting.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔐</span>
+        <div class="feature-title">Secure M365 Login</div>
+        <div class="feature-desc">Sign in with your Belgium Campus Microsoft 365 account. No separate registration needed.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">Instant Alerts</div>
+        <div class="feature-desc">Campus security is automatically notified by email the moment a sighting is reported.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <div class="feature-title">Live Dashboard</div>
+        <div class="feature-desc">Admin dashboard with real-time incident tracking, status updates, and Power BI analytics.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🗺️</span>
+        <div class="feature-title">Location Tracking</div>
+        <div class="feature-desc">Log exactly where on campus the sighting occurred for faster response by security teams.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✅</span>
+        <div class="feature-title">Status Tracking</div>
+        <div class="feature-desc">Every report is tracked from Pending through to Resolved so nothing falls through the cracks.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMALS -->
+  <section class="animals-section">
+    <div class="section-label">What Can You Report?</div>
+    <h2 class="section-title">Reportable Animal Types</h2>
+    <p class="section-body">
+      BC WildWatch™ covers a wide range of dangerous and nuisance animals commonly found on campus.
+    </p>
+    <div class="animals-grid">
+      <div class="animal-chip">🐍 Snakes</div>
+      <div class="animal-chip">🐝 Bees</div>
+      <div class="animal-chip">🐕 Stray Dogs</div>
+      <div class="animal-chip">🪲 Insects</div>
+      <div class="animal-chip">⚠️ Others</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box">
+      <div class="section-label">Ready to Report?</div>
+      <h2 class="section-title">Spot Something?<br>Report It Now.</h2>
+      <p class="section-body">
+        Sign in with your Belgium Campus Microsoft 365 account and submit a sighting in under 60 seconds.
+      </p>
+      <a class="btn-primary" href="https://apps.powerapps.com/play/e/default-ea1a909b-6600-4a25-82a5-0c6ed7d0513b/a/df14979e-3890-4bc7-b068-2bfc64d766d7?tenantId=ea1a909b-6600-4a25-82a5-0c6ed7d0513b&hint=ec68153d-ce9c-4133-af42-92c77a170315&sourcetime=1779592178133" target="_blank">
+        🚀 Launch BC WildWatch™
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>BC WildWatch™</strong> · Belgium Campus ITVersity · INL381 Group 26 · 2026</p>
+    <p style="margin-top: 0.4rem">Built with Microsoft Power Platform · Deployed on Vercel</p>
+  </footer>
+
+</body>
+</html>
